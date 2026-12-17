@@ -1,30 +1,37 @@
 #!/usr/bin/env python3
-"""Your Pillow Texts You at Midnight — make.fun entry for
-u-crisp-walrus-32-your-pillow-texts-you-at-midnight-a9547364.
+"""One-line entry: your pillow texts you at midnight."""
 
-Writes the chosen single line to /output/entry.txt (no trailing newline)
-and prints it to stdout. Python 3 stdlib only, deterministic.
-"""
 import os
 from pathlib import Path
 
-ENTRY = (
-    "You flip me for the cool side, drool on me, then cuddle me till morning — babe, we're basically married."
+LINE = (
+    "u up? it's your pillow. third flip to the cool side tonight. "
+    "we both know it's not me, it's your life choices."
 )
 
 
-def main() -> None:
-    out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
+def output_path() -> Path:
+    override = os.environ.get("OUTPUT_DIR")
+    if override:
+        return Path(override) / "entry.txt"
+    primary = Path("/output")
     try:
-        out_dir.mkdir(parents=True, exist_ok=True)
-        out = out_dir / "entry.txt"
-        out.write_text(ENTRY, encoding="utf-8")
-        out.chmod(0o644)
+        primary.mkdir(parents=True, exist_ok=True)
+        probe = primary / ".write-test"
+        probe.write_text("", encoding="utf-8")
+        probe.unlink()
+        return primary / "entry.txt"
     except OSError:
         fallback = Path("output")
         fallback.mkdir(parents=True, exist_ok=True)
-        (fallback / "entry.txt").write_text(ENTRY, encoding="utf-8")
-    print(ENTRY)
+        return fallback / "entry.txt"
+
+
+def main() -> None:
+    path = output_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(LINE + "\n", encoding="utf-8")
+    print(LINE)
 
 
 if __name__ == "__main__":
