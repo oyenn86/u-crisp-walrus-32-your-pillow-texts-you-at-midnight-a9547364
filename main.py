@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 
 ENTRY = (
-    "You flip me for the cool side, drool on me, then hug me all night — at this point, we're basically married."
+    "You flip me for the cool side, drool on me, then cuddle me till morning — babe, we're basically married."
 )
 
 
